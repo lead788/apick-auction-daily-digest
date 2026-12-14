@@ -1,0 +1,25 @@
+{
+  "name": "apick-auction-daily-digest",
+  "version": "1.0.0",
+  "description": "경매 물건 일일 다이제스트 — 지역·종류·기일 조건으로 경매 물건을 검색해 감정가·최저가·유찰 횟수 표를 만들고 유찰이 많은 물건을 표시합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "auction-daily-digest": "bin/auction-daily-digest.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/auction-daily-digest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "auction",
+    "realestate"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

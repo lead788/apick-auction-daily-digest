@@ -1,0 +1,159 @@
+{
+  "id": "apick-auction-daily-digest",
+  "bin": "auction-daily-digest",
+  "title": "경매 물건 일일 다이제스트",
+  "description": "지역·종류·기일 조건으로 경매 물건을 검색해 감정가·최저가·유찰 횟수 표를 만들고 유찰이 많은 물건을 표시합니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "court",
+      "help": "법원 이름 앞부분"
+    },
+    {
+      "name": "kind",
+      "help": "물건 종류(아파트·토지 등)"
+    },
+    {
+      "name": "sido",
+      "help": "시·도"
+    },
+    {
+      "name": "sigungu",
+      "help": "시·군·구"
+    },
+    {
+      "name": "from",
+      "help": "매각기일 시작 YYYY-MM-DD"
+    },
+    {
+      "name": "to",
+      "help": "매각기일 끝 YYYY-MM-DD"
+    },
+    {
+      "name": "min",
+      "help": "최저가 하한(원)"
+    },
+    {
+      "name": "max",
+      "help": "최저가 상한(원)"
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/court_auction_search",
+      "params": {
+        "court": "{opt.court}",
+        "kind": "{opt.kind}",
+        "sido": "{opt.sido}",
+        "sigungu": "{opt.sigungu}",
+        "sale_date_from": "{opt.from}",
+        "sale_date_to": "{opt.to}",
+        "min_price_from": "{opt.min}",
+        "min_price_to": "{opt.max}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "사건번호",
+      "path": [
+        "caseNo"
+      ]
+    },
+    {
+      "name": "물건",
+      "path": [
+        "itemNo"
+      ]
+    },
+    {
+      "name": "법원",
+      "path": [
+        "court"
+      ]
+    },
+    {
+      "name": "소재지",
+      "path": [
+        "address"
+      ]
+    },
+    {
+      "name": "종류",
+      "path": [
+        "propertyKind"
+      ]
+    },
+    {
+      "name": "감정가",
+      "path": [
+        "appraisedPrice"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "최저가",
+      "path": [
+        "minimumPrice"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "유찰",
+      "path": [
+        "failedCount"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "매각기일",
+      "path": [
+        "saleDate"
+      ],
+      "fmt": "date"
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "flags": [
+    {
+      "label": "유찰 2회 이상",
+      "when": [
+        {
+          "col": "유찰",
+          "op": "ge",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "종류"
+    },
+    {
+      "type": "flagged",
+      "title": "유찰 다수 물건"
+    },
+    {
+      "type": "avg",
+      "col": "최저가",
+      "title": "평균 최저가(원)"
+    }
+  ],
+  "noInputColumn": true
+}
